@@ -1,0 +1,1049 @@
+/* ==========================================
+   FONTS
+========================================== */
+
+@font-face{
+    font-family:'Imperial Script';
+    src:url('../fonts/ImperialScript-Regular.ttf') format('truetype');
+}
+
+@font-face{
+    font-family:'Cormorant Garamond';
+    src:url('../fonts/CormorantGaramond-Regular.ttf') format('truetype');
+}
+
+@font-face{
+    font-family:'Poppins';
+    src:url('../fonts/Poppins-Regular.ttf') format('truetype');
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#FFFDFB;
+    font-family:Poppins,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+button{
+    font-family:inherit;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+
+/* ==========================================
+   OPENING
+========================================== */
+
+#opening{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:24px;
+    text-align:center;
+    background:#FFFDFB;
+    transition:opacity .8s ease,visibility .8s ease;
+}
+
+#opening.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+#opening::before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1.5px solid #C7A35C;
+    border-radius:30px;
+    pointer-events:none;
+}
+
+#opening::after{
+    content:"";
+    position:absolute;
+    inset:28px;
+    border:1px solid rgba(199,163,92,.45);
+    border-radius:24px;
+    pointer-events:none;
+}
+
+#opening > *{
+    position:relative;
+    z-index:2;
+}
+
+
+/* ==========================================
+   OPENING CONTENT
+========================================== */
+
+#openingLogo{
+    width:145px;
+    margin-bottom:18px;
+}
+
+#opening h1{
+    font-family:"Imperial Script";
+    font-size:56px;
+    line-height:1;
+    font-weight:400;
+    color:#9A7A48;
+}
+
+.openingSubtitle{
+    margin-top:8px;
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    letter-spacing:4px;
+    color:#B08D57;
+}
+
+.openingDivider{
+    width:180px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:18px 0 25px;
+}
+
+.openingDivider span{
+    flex:1;
+    height:1px;
+    background:rgba(176,141,87,.45);
+}
+
+.heart{
+    color:#C9A35E;
+    font-size:16px;
+}
+
+
+/* ==========================================
+   GUEST GREETING
+========================================== */
+
+.guestGreeting{
+    width:320px;
+    max-width:85%;
+    padding:20px 24px;
+    border:1.5px solid #C7A35C;
+    border-radius:20px;
+    background:rgba(255,253,251,.65);
+    box-shadow:inset 0 0 0 4px rgba(199,163,92,.06);
+    text-align:center;
+}
+
+.guestGreeting p{
+    color:#786754;
+    font-family:"Cormorant Garamond";
+    font-size:17px;
+    line-height:1.5;
+}
+
+.guestGreeting strong{
+    display:block;
+    margin-top:4px;
+    color:#9A7A48;
+    font-family:"Cormorant Garamond";
+    font-size:22px;
+    font-weight:600;
+    line-height:1.4;
+}
+
+
+/* ==========================================
+   TOUCH
+========================================== */
+
+.touchAnywhere{
+    margin-top:45px;
+    font-size:13px;
+    letter-spacing:3px;
+    color:#B08D57;
+    animation:blink 1.6s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.25;}
+}
+
+
+/* ==========================================
+   APP
+========================================== */
+
+#app{
+    position:fixed;
+    inset:18px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    scroll-behavior:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+}
+
+#app::-webkit-scrollbar{
+    display:none;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container{
+    position:relative;
+    width:100%;
+    min-height:100%;
+    background:#FFFDFB;
+    border-radius:30px;
+    overflow:visible;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.container::before{
+    content:"";
+    position:fixed;
+    inset:18px;
+    border:1.5px solid #C7A35C;
+    border-radius:30px;
+    pointer-events:none;
+    z-index:20;
+}
+
+.container::after{
+    content:"";
+    position:fixed;
+    inset:30px;
+    border:1px solid rgba(199,163,92,.45);
+    border-radius:24px;
+    pointer-events:none;
+    z-index:20;
+}
+
+
+/* ==========================================
+   PETALS
+========================================== */
+
+#petals{
+    position:fixed;
+    inset:18px;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:450;
+}
+
+#petals img{
+    position:absolute;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-80px) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:.8;
+    }
+}
+
+
+/* ==========================================
+   HOME
+========================================== */
+
+.homeSection{
+    position:relative;
+    z-index:5;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:42px 14px 0;
+    background:#FFFDFB;
+}
+
+.homeLogo{
+    width:145px;
+    height:auto;
+}
+
+.homeTitle{
+    margin-top:12px;
+    font-family:"Imperial Script";
+    font-size:54px;
+    line-height:1;
+    font-weight:400;
+    color:#9A7A48;
+}
+
+.homeSubtitle{
+    margin-top:8px;
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    letter-spacing:4px;
+    color:#B08D57;
+}
+
+.homeDivider{
+    width:180px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:18px;
+    margin-bottom:5px;
+}
+
+.homeDivider span{
+    flex:1;
+    height:1px;
+    background:rgba(176,141,87,.45);
+}
+
+
+/* ==========================================
+   VIDEO
+========================================== */
+
+.videoSection{
+    position:relative;
+    width:100%;
+    min-height:calc(100vh - 36px);
+    padding:35px 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#FFFDFB;
+}
+
+#invitationVideo{
+    width:calc(100% - 24px);
+    max-width:none;
+    height:auto;
+    max-height:calc(100vh - 110px);
+    object-fit:contain;
+    display:block;
+    background:#FFFDFB;
+    border-radius:24px;
+    visibility:hidden;
+    opacity:0;
+    filter:blur(8px);
+    transition:opacity 1s ease,filter 1s ease;
+    cursor:pointer;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+.videoSection.videoPlaying #invitationVideo{
+    visibility:visible;
+    opacity:1;
+    filter:blur(0);
+}
+
+#videoPlaybackIcon{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(.8);
+    width:64px;
+    height:64px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:rgba(0,0,0,.45);
+    color:#FFFDFB;
+    font-size:28px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:5;
+}
+
+#videoPlaybackIcon.show{
+    opacity:.85;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+
+/* ==========================================
+   LOCATION
+========================================== */
+
+.locationSection{
+    width:100%;
+    min-height:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 28px 70px;
+    background:#FFFDFB;
+}
+
+.locationTitle{
+    width:100%;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.locationTitle h2{
+    font-family:"Imperial Script";
+    font-size:52px;
+    font-weight:400;
+    color:#9A7A48;
+}
+
+.locationDivider{
+    width:180px;
+    margin:12px auto 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.locationDivider span{
+    flex:1;
+    height:1px;
+    background:rgba(176,141,87,.45);
+}
+
+.locationMap{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.locationMap img{
+    width:100%;
+    max-width:650px;
+    height:auto;
+    display:block;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+
+.locationBarcode{
+    width:50%;
+    align-self:flex-start;
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.locationBarcode img{
+    width:180px;
+    max-width:90%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+}
+
+
+.locationOptions{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    margin-top:20px;
+}
+
+.locationOptions .locationBarcode{
+    margin-top:0;
+}
+
+.locationGoogleMaps{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.locationGoogleMaps img{
+    width:100%;
+    max-width:180px;
+    height:auto;
+    display:block;
+}
+
+
+.locationGoogleMaps{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transform:translateY(-40px);
+}
+
+
+/* ==========================================
+   RSVP
+========================================== */
+
+.rsvpSection{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:5px 28px 80px;
+    background:#FFFDFB;
+}
+
+.rsvpTitle{
+    width:100%;
+    text-align:center;
+}
+
+.rsvpTitle h2{
+    font-family:"Cormorant Garamond";
+    font-size:42px;
+    font-weight:500;
+    letter-spacing:3px;
+    color:#9A7A48;
+}
+
+.rsvpDivider{
+    width:180px;
+    margin:12px auto 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.rsvpDivider span{
+    flex:1;
+    height:1px;
+    background:rgba(176,141,87,.45);
+}
+
+
+/* RSVP FORM */
+
+.rsvpForm{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    margin-top:35px;
+    padding:30px 25px 32px;
+    border:1px solid rgba(199,163,92,.45);
+    border-radius:24px;
+    background:rgba(255,253,251,.8);
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.rsvpForm h3{
+    margin-bottom:25px;
+    text-align:center;
+    font-family:"Cormorant Garamond";
+    font-size:28px;
+    font-weight:500;
+    color:#9A7A48;
+}
+
+
+/* SEND GIFT */
+
+.rsvpGiftBtn{
+    position:absolute;
+    top:-40px;
+    right:-30px;
+    width:100px;
+    height:auto;
+    padding:0;
+    border:none;
+    background:none;
+    cursor:pointer;
+    z-index:50;
+}
+
+.rsvpGiftBtn img{
+    display:block;
+    width:100px;
+    height:auto;
+}
+
+.rsvpGiftBtn:active img{
+    transform:scale(.92);
+}
+
+
+/* RSVP LABEL */
+
+.rsvpForm > label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:7px;
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    color:#786754;
+}
+
+
+/* RSVP INPUT */
+
+.rsvpForm input[type="text"],
+.rsvpForm input[type="number"]{
+    width:100%;
+    height:46px;
+    padding:0 15px;
+    border:1px solid rgba(199,163,92,.45);
+    border-radius:12px;
+    outline:none;
+    background:#FFFDFB;
+    font-family:"Cormorant Garamond";
+    font-size:17px;
+    color:#6A5642;
+}
+
+.rsvpForm input:focus{
+    border-color:#C7A35C;
+}
+
+
+/* ATTENDANCE */
+
+.attendanceOptions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:8px;
+}
+
+.attendanceOptions label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:"Cormorant Garamond";
+    font-size:17px;
+    color:#786754;
+}
+
+.attendanceOptions input[type="radio"]{
+    accent-color:#C7A35C;
+}
+
+
+/* SUBMIT */
+
+.submitRsvp{
+    width:100%;
+    height:48px;
+    margin-top:28px;
+    border:1px solid #C7A35C;
+    border-radius:14px;
+    background:#FFFDFB;
+    color:#9A7A48;
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:transform .2s ease;
+}
+
+.submitRsvp:active{
+    transform:scale(.97);
+}
+
+
+/* ==========================================
+   FUTURE SECTIONS
+========================================== */
+
+.contentSection{
+    width:100%;
+    min-height:100vh;
+    padding:70px 30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#FFFDFB;
+}
+
+.placeholderBox{
+    width:100%;
+    min-height:300px;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    border:1px solid rgba(199,163,92,.35);
+    border-radius:24px;
+}
+
+.placeholderBox h2{
+    font-family:"Cormorant Garamond";
+    font-size:34px;
+    font-weight:500;
+    color:#9A7A48;
+}
+
+.placeholderBox p{
+    margin-top:8px;
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    color:#8A7764;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.homeFooter{
+    width:100%;
+    padding:60px 20px 90px;
+    text-align:center;
+    background:#FFFDFB;
+}
+
+.footerLine{
+    width:170px;
+    height:1px;
+    margin:0 auto 16px;
+    background:rgba(176,141,87,.35);
+}
+
+.homeFooter p{
+    font-family:"Cormorant Garamond";
+    font-size:15px;
+    font-style:italic;
+    color:#8A7764;
+    line-height:24px;
+}
+
+
+/* ==========================================
+   GIFT MODAL
+========================================== */
+
+#giftModal{
+    position:fixed;
+    inset:0;
+    z-index:100000;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(6px);
+}
+
+#giftModal.active{
+    display:flex;
+}
+
+.giftBox{
+    position:relative;
+    width:90%;
+    max-width:420px;
+    animation:giftShow .25s ease;
+}
+
+#giftBackground{
+    width:100%;
+    display:block;
+}
+
+#giftContent{
+    position:absolute;
+    inset:0;
+    padding:40px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.giftText{
+    font-family:"Cormorant Garamond";
+    font-size:18px;
+    line-height:30px;
+    color:#6A5642;
+}
+
+#giftImage{
+    width:80%;
+    margin:30px 0;
+}
+
+.giftFooter{
+    font-family:"Cormorant Garamond";
+    font-size:20px;
+    color:#6A5642;
+}
+
+#closeGift{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:5;
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    color:#9A7A48;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+@keyframes giftShow{
+    from{
+        opacity:0;
+        transform:scale(.92);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+
+/* ==========================================
+   LOCATION IMAGE VIEWER
+========================================== */
+
+.zoomableLocation{
+    cursor:pointer;
+}
+
+#imageViewer{
+    position:fixed;
+    inset:0;
+    z-index:60000;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+    background:#FFFDFB;
+    overflow:hidden;
+}
+
+#imageViewer.active{
+    display:flex;
+}
+
+#zoomedLocationImage{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border-radius:10px;
+    touch-action:pinch-zoom;
+}
+
+#closeImageViewer{
+    position:absolute;
+    top:20px;
+    right:20px;
+    z-index:10;
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:50%;
+    background:#FFFDFB;
+    color:#9A7A48;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:420px){
+
+    #openingLogo,
+    .homeLogo{
+        width:135px;
+    }
+
+    #opening h1{
+        font-size:52px;
+    }
+
+    .guestGreeting{
+        width:300px;
+    }
+
+    .homeTitle{
+        font-size:50px;
+    }
+
+    #invitationVideo{
+        max-height:calc(100vh - 72px);
+        border-radius:20px;
+    }
+}
+
+
+/* WEDDING COUNTDOWN */
+
+.weddingCountdown{
+    width:100%;
+    margin:-80px auto 35px;
+    padding:25px 12px;
+    text-align:center;
+    box-sizing:border-box;
+    color:#A88A52;
+}
+
+.weddingCountdown h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
+    font-weight:400;
+    margin:0 0 5px;
+}
+
+.weddingCountdown h3{
+    font-family:'Imperial Script',cursive;
+    font-size:42px;
+    font-weight:400;
+    margin:0 0 8px;
+}
+
+.weddingDate{
+    font-family:'Cormorant Garamond',serif;
+    font-size:16px;
+    margin:0 0 22px;
+}
+
+.countdownTimer{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    max-width:360px;
+    margin:auto;
+}
+
+.countdownItem{
+    flex:1;
+    padding:12px 3px;
+    border:1px solid #D5BF91;
+    border-radius:10px;
+    background:rgba(213,191,145,0.08);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+}
+
+.countdownItem span{
+    font-family:'Cormorant Garamond',serif;
+    font-size:27px;
+    font-weight:600;
+}
+
+.countdownItem small{
+    font-family:'Poppins',sans-serif;
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+
+/* COUNTDOWN TITLE */
+
+.countdownTitle{
+    width:100%;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.countdownTitle h2{
+    font-family:"Imperial Script",cursive;
+    font-size:52px;
+    font-weight:400;
+    color:#9A7A48;
+    margin:0;
+}
+
+.countdownDivider{
+    width:180px;
+    margin:12px auto 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.countdownDivider span{
+    flex:1;
+    height:1px;
+    background:#D5C49B;
+}
+
+.countdownDivider div{
+    color:#B59A62;
+    font-size:22px;
+}
+
+
+/* ==========================================
+   SCROLL CUE AFTER VIDEO
+========================================== */
+
+#scrollDownNotice{
+    position:fixed;
+    left:18px;
+    right:18px;
+    bottom:30px;
+    z-index:90000;
+    display:none;
+    margin:0;
+    text-align:center;
+    pointer-events:none;
+}
+
+#scrollDownNotice.show{
+    display:block;
+}
+
+#scrollDownNotice .scrollArrow{
+    display:block;
+    margin-top:3px;
+    font-size:15px;
+    line-height:1;
+    letter-spacing:0;
+    animation:blink 1.6s infinite;
+}
